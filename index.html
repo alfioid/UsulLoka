@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c2044">
+  <title>Masuk — UsulLoka</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+</head>
+<body class="login-body">
+  <section class="login-intro" aria-label="Tentang UsulLoka">
+    <a class="brand-lockup" href="index.html"><span class="brand-mark">U</span>UsulLoka</a>
+    <div class="intro-copy">
+      <span class="eyebrow">Portal kegiatan kampus</span>
+      <h1>Kegiatan kampus, lebih terarah.</h1>
+      <p>Satu ruang untuk mengajukan proposal, mengikuti proses persetujuan, dan melaporkan hasil kegiatan mahasiswa.</p>
+    </div>
+    <div>
+      <div class="login-steps">
+        <div class="login-step"><span class="step-number">01</span><div><strong>Ajukan proposal</strong><span>Organisasi mengirim rencana kegiatan.</span></div></div>
+        <div class="login-step"><span class="step-number">02</span><div><strong>Tinjau dan putuskan</strong><span>Pembina dan Kemahasiswaan memeriksa berkas.</span></div></div>
+        <div class="login-step"><span class="step-number">03</span><div><strong>Laporkan kegiatan</strong><span>Unggah LPJ setelah proposal disetujui.</span></div></div>
+      </div>
+      <div class="login-footnote">USULLOKA &nbsp; / &nbsp; LAYANAN KEMAHASISWAAN</div>
+    </div>
+  </section>
+  <main class="login-panel">
+    <div class="login-card">
+      <a class="brand-lockup" href="index.html"><span class="brand-mark">U</span>UsulLoka</a>
+      <h2>Masuk ke UsulLoka</h2>
+      <p class="login-subtitle">Pilih peran dan gunakan akun kampus Anda.</p>
+      <div id="alertBox" class="alert hidden" role="status" aria-live="polite"></div>
+      <form id="loginForm" class="stack-form">
+        <span class="eyebrow">Akses portal</span>
+        <fieldset class="role-options login-role-group">
+          <legend>Masuk sebagai</legend>
+          <label class="role-option"><input type="radio" name="role" value="organisasi" required checked> Organisasi Mahasiswa</label>
+          <label class="role-option"><input type="radio" name="role" value="pembina" required> Pembina</label>
+          <label class="role-option"><input type="radio" name="role" value="kemahasiswaan" required> Bagian Kemahasiswaan</label>
+        </fieldset>
+        <label for="username">Username kampus</label>
+        <input type="text" id="username" name="username" placeholder="Masukkan username" autocomplete="username" required>
+        <label for="password">Kata sandi</label>
+        <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+        <button type="submit" class="btn-primary">Masuk ke portal</button>
+      </form>
+      <p class="login-help">Butuh bantuan? Hubungi Bagian Kemahasiswaan.</p>
+    </div>
+  </main>
+  <script src="assets/js/api_client.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
