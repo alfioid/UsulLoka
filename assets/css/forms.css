@@ -1,0 +1,61 @@
+.stack-form { display: grid; gap: 8px; }
+.stack-form label { margin-top: 5px; color: #43516a; font-size: 11px; font-weight: 700; }
+.stack-form input, .stack-form textarea, .stack-form select, .review-note {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  color: var(--text);
+  background: #fff;
+  font-size: 12px;
+}
+.stack-form input[type="checkbox"], .stack-form input[type="radio"] {
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+.stack-form textarea { min-height: 82px; resize: vertical; }
+.stack-form input[type="file"] { padding: 8px; color: #66748b; background: #fbfcfe; font-size: 11px; }
+.stack-form input::placeholder, .stack-form textarea::placeholder, .review-note::placeholder { color: #a0a9b8; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.form-row > div { min-width: 0; }
+.form-hint { margin: 0; color: var(--muted); font-size: 10px; }
+.form-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 7px; }
+.btn-primary, .btn-outline, .btn-danger {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.btn-primary { color: white; background: var(--blue); }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-outline { border-color: var(--border); color: #53617a; background: #fff; }
+.btn-outline:hover { border-color: #b7c8f4; color: var(--blue); background: #f7f9ff; }
+.btn-danger { border-color: #f1d2d1; color: var(--red); background: #fff; }
+.btn-danger:hover { background: #fff4f3; }
+.btn-primary:disabled, .btn-outline:disabled, .btn-danger:disabled { opacity: .55; cursor: not-allowed; }
+.review-note { min-width: 180px; }
+.checkbox-row { display: flex; align-items: center; gap: 8px; color: #65728a; font-size: 11px; }
+.checkbox-row input { accent-color: var(--blue); }
+.login-role-group { margin: 0; padding: 0; border: 0; }
+.login-role-group legend { margin-bottom: 8px; color: #43516a; font-size: 11px; font-weight: 700; }
+.stack-form .role-options { margin-top: 0; }
+.login-card .stack-form { gap: 9px; }
+.login-card .stack-form label { margin-top: 5px; font-size: 12px; }
+.login-card .stack-form input { min-height: 44px; font-size: 13px; }
+.login-card .btn-primary { width: 100%; min-height: 44px; margin-top: 9px; font-size: 13px; }
+
+@media (max-width: 520px) {
+  .form-row { grid-template-columns: 1fr; gap: 4px; }
+  .form-footer > button { flex: 1 1 auto; }
+}
