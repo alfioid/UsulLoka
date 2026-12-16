@@ -7,6 +7,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   const lpjForm = document.getElementById('lpjForm');
   const statusTableBody = document.getElementById('statusTableBody');
   const selectLpj = document.getElementById('selectKegiatanDisetujui');
+  const lpjSubmitBtn = document.getElementById('lpjSubmitBtn');
+  bindFieldValidationFeedback(proposalForm);
+  bindFieldValidationFeedback(lpjForm);
+
+  function updateLpjSubmitLabel() {
+    const selectedOption = selectLpj.selectedOptions[0];
+    lpjSubmitBtn.textContent = selectedOption && selectedOption.dataset.revision === 'true'
+      ? 'Kirim revisi LPJ'
+      : 'Kirim LPJ';
+  }
 
   function renderTemplates(templates) {
     const element = document.getElementById('templateList');
@@ -57,16 +67,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       const proposalNotes = reviewNotes(item.riwayat_review, 'Proposal');
       const lpjNotes = reviewNotes(item.riwayat_review_lpj, 'LPJ');
       const proposalAction = item.status_pengajuan === 'Perlu Revisi'
-        ? `<button type="button" class="btn-outline" data-action="revise" data-id="${escapeHtml(item.id_pengajuan)}" data-name="${escapeHtml(item.nama_kegiatan)}" data-date="${escapeHtml(item.tanggal_kegiatan)}" data-category="${escapeHtml(item.kategori_kegiatan)}" data-location="${escapeHtml(item.lokasi_kegiatan)}" data-description="${escapeHtml(item.deskripsi)}">Perbaiki proposal</button>`
+        ? `<button type="button" class="btn-outline" data-action="revise" data-id="${escapeHtml(item.id_pengajuan)}" data-name="${escapeHtml(item.nama_kegiatan)}" data-date="${escapeHtml(item.tanggal_kegiatan)}" data-category="${escapeHtml(item.kategori_kegiatan)}" data-location="${escapeHtml(item.lokasi_kegiatan)}" data-description="${escapeHtml(item.deskripsi)}">Kirim revisi proposal</button>`
         : `<a href="../storage/proposals/${encodeURIComponent(item.file_proposal_pdf)}" target="_blank" rel="noopener noreferrer">Lihat proposal</a>`;
       const lpjStatus = item.status_lpj
-        ? `<div class="section-spacer"><span class="subtle">LPJ</span><br><span class="badge ${statusBadgeClass(item.status_lpj)}">${escapeHtml(item.status_lpj)}</span>${lpjNotes}</div>`
+        ? `<div class="section-spacer"><span class="subtle">LPJ</span><br><span class="badge ${statusBadgeClass(item.status_lpj)}">${escapeHtml(item.status_lpj)}</span>${lpjNotes}${item.status_lpj === 'Perlu Revisi' ? `<div class="inline-actions"><button type="button" class="btn-outline" data-action="revise-lpj" data-id="${escapeHtml(item.id_pengajuan)}">Kirim revisi LPJ</button></div>` : ''}</div>`
         : '';
       return `<tr>
-        <td><strong>${escapeHtml(item.nama_kegiatan)}</strong><small>${escapeHtml(item.kategori_kegiatan || 'Kegiatan')} · ${escapeHtml(item.lokasi_kegiatan || 'Lokasi belum diisi')}</small></td>
-        <td>${escapeHtml(formatDate(item.tanggal_kegiatan))}</td>
-        <td><span class="badge ${statusBadgeClass(item.status_pengajuan)}">${escapeHtml(item.status_pengajuan)}</span>${lpjStatus}</td>
-        <td>${proposalNotes}<div class="inline-actions">${proposalAction}</div></td>
+        <td data-label="Kegiatan"><strong>${escapeHtml(item.nama_kegiatan)}</strong><small>${escapeHtml(item.kategori_kegiatan || 'Kegiatan')} · ${escapeHtml(item.lokasi_kegiatan || 'Lokasi belum diisi')}</small></td>
+        <td data-label="Tanggal">${escapeHtml(formatDate(item.tanggal_kegiatan))}</td>
+        <td data-label="Status"><span class="badge ${statusBadgeClass(item.status_pengajuan)}">${escapeHtml(item.status_pengajuan)}</span>${lpjStatus}</td>
+        <td data-label="Catatan & aksi">${proposalNotes}<div class="inline-actions">${proposalAction}</div></td>
       </tr>`;
     }).join('') : '<tr><td colspan="4"><div class="empty-state">Belum ada pengajuan kegiatan.</div></td></tr>';
   }
@@ -78,15 +88,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     );
     selectLpj.innerHTML = eligible.length
       ? `<option value="">Pilih kegiatan</option>${eligible.map((item) => `
-          <option value="${escapeHtml(item.id_pengajuan)}">
+          <option value="${escapeHtml(item.id_pengajuan)}" data-revision="${item.status_lpj === 'Perlu Revisi' ? 'true' : 'false'}">
             ${escapeHtml(item.nama_kegiatan)}${item.status_lpj === 'Perlu Revisi' ? ' · Revisi LPJ' : ''}
           </option>`).join('')}`
       : '<option value="">Belum ada kegiatan yang dapat diunggah LPJ</option>';
     selectLpj.disabled = eligible.length === 0;
+    lpjSubmitBtn.disabled = eligible.length === 0;
+    updateLpjSubmitLabel();
   }
 
   function renderArchive(items) {
-    const archived = items.filter((item) => item.file_lpj_pdf);
+    const archived = items.filter((item) => item.file_lpj_pdf && item.status_lpj === 'Disetujui');
     document.getElementById('historyArchiveList').innerHTML = archived.length
       ? archived.map((item) => `
           <div class="document-card">
@@ -122,6 +134,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     proposalForm.reset();
     document.getElementById('id_pengajuan_revisi').value = '0';
     document.getElementById('formProposalTitle').textContent = 'Ajukan kegiatan';
+    document.getElementById('proposalSubmitBtn').textContent = 'Kirim pengajuan';
     document.getElementById('cancelRevisiBtn').classList.add('hidden');
   }
 
@@ -135,14 +148,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('lokasi_kegiatan').value = button.dataset.location;
     document.getElementById('deskripsi').value = button.dataset.description;
     document.getElementById('formProposalTitle').textContent = 'Kirim ulang revisi proposal';
+    document.getElementById('proposalSubmitBtn').textContent = 'Kirim revisi proposal';
     document.getElementById('cancelRevisiBtn').classList.remove('hidden');
     document.getElementById('proposal').scrollIntoView({ behavior: 'smooth' });
   });
 
+  statusTableBody.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-action="revise-lpj"]');
+    if (!button) return;
+    selectLpj.value = button.dataset.id;
+    updateLpjSubmitLabel();
+    document.getElementById('lpj').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  selectLpj.addEventListener('change', updateLpjSubmitLabel);
   document.getElementById('cancelRevisiBtn').addEventListener('click', resetProposalMode);
 
   proposalForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!validateRequiredFields(proposalForm)) return;
     try {
       const response = await apiRequest('pengajuan_create.php', {
         method: 'POST',
@@ -158,6 +182,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   lpjForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!validateRequiredFields(lpjForm)) return;
     try {
       const response = await apiRequest('lpj_upload.php', {
         method: 'POST',
@@ -165,6 +190,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
       showAlert('success', response.message);
       lpjForm.reset();
+      updateLpjSubmitLabel();
       await loadDashboard();
     } catch (error) {
       showAlert('error', error.message);

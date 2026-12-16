@@ -100,3 +100,13 @@ textarea:focus-visible { outline: 3px solid rgba(32, 86, 206, .24); outline-offs
   .login-panel { padding: 30px 20px 40px; }
   .intro-copy h1 { font-size: 36px; }
 }
+@media (max-width: 390px) {
+  .login-intro { padding: 22px 18px; }
+  .intro-copy { margin: 36px 0 24px; }
+  .intro-copy h1 { font-size: 32px; letter-spacing: -1px; }
+  .login-panel { padding: 24px 16px 32px; }
+  .login-card h2 { font-size: 24px; }
+  .login-subtitle { margin-bottom: 18px; }
+  .login-card .stack-form input:not([type="radio"]):not([type="checkbox"]) { font-size: 16px; }
+  .login-help { margin-top: 16px; font-size: 11px; }
+}

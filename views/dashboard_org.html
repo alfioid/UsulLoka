@@ -20,7 +20,7 @@
         <a href="#lpj"><span class="nav-icon">↥</span>Unggah LPJ</a>
         <a href="#archive"><span class="nav-icon">▤</span>Arsip kegiatan</a>
       </nav>
-      <div class="sidebar-bottom"><button id="logoutBtn" class="sidebar-logout"><span class="nav-icon">↪</span>Keluar</button></div>
+      <div class="sidebar-bottom"><a class="sidebar-settings" href="account_settings.html" aria-label="Pengaturan akun" title="Pengaturan akun"><span class="nav-icon">⚙</span><span class="sidebar-action-label">Pengaturan akun</span></a><button id="logoutBtn" class="sidebar-logout" aria-label="Keluar"><span class="nav-icon">↪</span><span class="sidebar-action-label">Keluar</span></button></div>
     </aside>
     <div class="dashboard-main">
       <header class="topbar">
@@ -42,7 +42,7 @@
           <div>
             <section class="panel" id="proposal">
               <div class="panel-heading"><div><span class="eyebrow">Proposal kegiatan</span><h2 id="formProposalTitle">Ajukan kegiatan</h2><p>Isi data kegiatan, lalu lampirkan proposal PDF.</p></div></div>
-              <form id="proposalForm" class="stack-form">
+              <form id="proposalForm" class="stack-form" novalidate>
                 <input type="hidden" id="id_pengajuan_revisi" name="id_pengajuan_revisi" value="0">
                 <label for="nama_kegiatan">Nama kegiatan</label><input id="nama_kegiatan" name="nama_kegiatan" placeholder="Contoh: Seminar Karier Teknik" maxlength="150" required>
                 <div class="form-row">
@@ -52,8 +52,8 @@
                 <label for="lokasi_kegiatan">Lokasi kegiatan</label><input id="lokasi_kegiatan" name="lokasi_kegiatan" placeholder="Masukkan lokasi" maxlength="200" required>
                 <label for="deskripsi">Deskripsi kegiatan</label><textarea id="deskripsi" name="deskripsi" rows="3" placeholder="Jelaskan tujuan dan ringkasan kegiatan" required></textarea>
                 <label for="file_proposal">Proposal PDF</label><input type="file" id="file_proposal" name="file_proposal" accept=".pdf,application/pdf" required>
-                <p class="form-hint">Gunakan template terbaru. Berkas harus berformat PDF.</p>
-                <div class="form-footer"><button type="submit" class="btn-primary">Kirim pengajuan</button><button type="button" id="cancelRevisiBtn" class="btn-outline hidden">Batal revisi</button></div>
+                <p class="form-hint">Gunakan template terbaru. Berkas harus berformat PDF. Saat revisi, berkas baru menggantikan proposal pada pengajuan yang sama.</p>
+                <div class="form-footer"><button type="submit" id="proposalSubmitBtn" class="btn-primary">Kirim pengajuan</button><button type="button" id="cancelRevisiBtn" class="btn-outline hidden">Batal revisi</button></div>
               </form>
             </section>
             <section class="panel section-spacer" id="templates">
@@ -62,17 +62,18 @@
             </section>
             <section class="panel section-spacer" id="lpj">
               <div class="panel-heading"><div><span class="eyebrow">Laporan kegiatan</span><h2>Unggah LPJ</h2><p>Hanya kegiatan yang proposalnya disetujui.</p></div></div>
-              <form id="lpjForm" class="stack-form">
+              <form id="lpjForm" class="stack-form" novalidate>
                 <label for="selectKegiatanDisetujui">Kegiatan</label><select id="selectKegiatanDisetujui" name="id_pengajuan" required></select>
                 <label for="ringkasan_hasil">Ringkasan hasil kegiatan</label><textarea id="ringkasan_hasil" name="ringkasan_hasil" rows="3" required></textarea>
                 <label for="file_lpj">Laporan LPJ (PDF)</label><input type="file" id="file_lpj" name="file_lpj" accept=".pdf,application/pdf" required>
-                <button type="submit" class="btn-primary">Kirim LPJ</button>
+                <p class="form-hint">Revisi LPJ memperbarui laporan pada kegiatan yang sama.</p>
+                <button type="submit" id="lpjSubmitBtn" class="btn-primary">Kirim LPJ</button>
               </form>
             </section>
           </div>
         </div>
         <section class="panel section-spacer" id="archive">
-          <div class="panel-heading"><div><h2>Arsip kegiatan</h2><p>Riwayat kegiatan dan laporan yang telah diunggah.</p></div></div>
+          <div class="panel-heading"><div><h2>Arsip kegiatan</h2><p>LPJ yang telah disetujui Pembina dan Kemahasiswaan.</p></div></div>
           <div id="historyArchiveList" class="archive-list"></div>
         </section>
       </main>

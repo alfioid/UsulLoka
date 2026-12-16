@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c2044">
+  <title>Pengaturan Akun — UsulLoka</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/forms.css">
+  <link rel="stylesheet" href="../assets/css/account_settings.css">
+</head>
+<body class="account-settings">
+  <main class="settings-shell">
+    <header class="settings-header">
+      <a class="brand-lockup" href="../index.html"><span class="brand-mark">U</span>UsulLoka</a>
+      <button id="logoutBtn" class="btn-outline" type="button">Keluar</button>
+    </header>
+    <section class="settings-intro">
+      <span class="eyebrow">Pengaturan akun</span>
+      <h1>Profil &amp; keamanan</h1>
+      <p>Perbarui informasi akun dan jaga kata sandi Anda tetap aman.</p>
+    </section>
+    <div id="alertBox" class="alert hidden" role="status" aria-live="polite"></div>
+    <div id="passwordRequired" class="password-required hidden" role="status">
+      Kata sandi sementara wajib diganti sebelum menggunakan layanan lainnya.
+    </div>
+    <section class="settings-card">
+      <h2>Informasi akun</h2>
+      <p id="roleLabel" class="settings-caption"></p>
+      <form id="profileForm" class="settings-form">
+        <div id="identityFields" class="settings-grid"></div>
+        <div id="roleFields"></div>
+        <button class="btn-primary" type="submit">Simpan profil</button>
+      </form>
+    </section>
+    <section class="settings-card">
+      <h2>Ganti kata sandi</h2>
+      <p class="settings-caption">Gunakan sedikitnya 8 karakter. Kata sandi saat ini diperlukan untuk mengonfirmasi perubahan.</p>
+      <form id="passwordForm" class="settings-form settings-grid">
+        <label>Kata sandi saat ini<input name="current_password" type="password" autocomplete="current-password" required></label>
+        <span></span>
+        <label>Kata sandi baru<input name="new_password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Ulangi kata sandi baru<input name="new_password_confirmation" type="password" minlength="8" autocomplete="new-password" required></label>
+        <button class="btn-primary" type="submit">Simpan kata sandi</button>
+      </form>
+    </section>
+    <a id="dashboardLink" class="settings-back hidden" href="#">Kembali ke dashboard</a>
+  </main>
+  <script src="../assets/js/api_client.js"></script>
+  <script src="../assets/js/account_settings.js"></script>
+</body>
+</html>

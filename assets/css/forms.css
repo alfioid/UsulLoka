@@ -19,6 +19,13 @@
 .stack-form textarea { min-height: 82px; resize: vertical; }
 .stack-form input[type="file"] { padding: 8px; color: #66748b; background: #fbfcfe; font-size: 11px; }
 .stack-form input::placeholder, .stack-form textarea::placeholder, .review-note::placeholder { color: #a0a9b8; }
+.stack-form input.field-invalid, .stack-form select.field-invalid,
+.stack-form textarea.field-invalid, .review-note.field-invalid {
+  border-color: var(--red);
+  background: #fff8f8;
+  box-shadow: 0 0 0 2px rgba(189, 70, 80, .12);
+}
+.field-error { display: block; margin-top: -4px; color: var(--red); font-size: 11px; font-weight: 650; }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
 .form-row > div { min-width: 0; }
 .form-hint { margin: 0; color: var(--muted); font-size: 10px; }
@@ -55,7 +62,14 @@
 .login-card .stack-form input { min-height: 44px; font-size: 13px; }
 .login-card .btn-primary { width: 100%; min-height: 44px; margin-top: 9px; font-size: 13px; }
 
-@media (max-width: 520px) {
+@media (max-width: 700px) {
   .form-row { grid-template-columns: 1fr; gap: 4px; }
   .form-footer > button { flex: 1 1 auto; }
+}
+
+@media (max-width: 390px) {
+  .form-footer > button { flex-basis: 100%; }
+  .stack-form input:not([type="checkbox"]):not([type="radio"]),
+  .stack-form select, .stack-form textarea, .review-note { font-size: 16px; }
+  .stack-form label { font-size: 12px; }
 }

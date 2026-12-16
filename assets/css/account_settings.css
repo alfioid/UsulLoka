@@ -1,0 +1,126 @@
+.account-settings {
+  min-height: 100vh;
+  background: #f3f6fb;
+}
+
+.settings-shell {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings-intro {
+  padding: 42px 0 22px;
+}
+
+.settings-intro h1 {
+  margin: 8px 0;
+  color: #10254b;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.settings-intro p,
+.settings-caption {
+  color: #58677e;
+  line-height: 1.6;
+}
+
+.settings-card {
+  margin: 18px 0;
+  padding: 26px;
+  border: 1px solid #e0e7f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgb(22 46 83 / 5%);
+}
+
+.settings-card h2 {
+  margin: 0;
+  color: #10254b;
+  font-size: 1.25rem;
+}
+
+.settings-caption {
+  margin: 8px 0 20px;
+  font-size: .94rem;
+}
+
+.settings-form {
+  display: grid;
+  gap: 18px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.settings-form label {
+  display: grid;
+  gap: 7px;
+  color: #2d3f5d;
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.settings-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd6e4;
+  border-radius: 8px;
+  background: #fff;
+  color: #172945;
+  font: inherit;
+}
+
+.settings-form input:focus {
+  border-color: #3478d4;
+  outline: 3px solid rgb(52 120 212 / 15%);
+}
+
+.settings-form > button {
+  justify-self: start;
+}
+
+.password-required {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid #f1d59d;
+  border-radius: 9px;
+  background: #fff8e9;
+  color: #664b13;
+  line-height: 1.5;
+}
+
+.settings-back {
+  display: inline-block;
+  margin-top: 12px;
+  color: #285c9e;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .settings-shell {
+    width: min(100% - 24px, 900px);
+  }
+
+  .settings-card {
+    padding: 18px;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-form > span {
+    display: none;
+  }
+}

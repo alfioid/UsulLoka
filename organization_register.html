@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c2044">
+  <title>Pendaftaran Organisasi — UsulLoka</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/organization_registration.css">
+</head>
+<body class="organization-registration">
+  <main class="registration-shell">
+    <header class="registration-header">
+      <a class="brand-lockup" href="index.html"><span class="brand-mark">U</span>UsulLoka</a>
+      <a href="index.html">Kembali ke halaman masuk</a>
+    </header>
+    <section class="registration-intro">
+      <span class="eyebrow">Layanan Kemahasiswaan</span>
+      <h1>Daftarkan organisasi Anda</h1>
+      <p>Lengkapi profil organisasi dan data pengurus. Kemahasiswaan akan memeriksa pendaftaran sebelum kedua akun dapat digunakan.</p>
+    </section>
+    <div id="alertBox" class="alert hidden" role="status" aria-live="polite"></div>
+    <section id="credentialsNotice" class="credential-notice hidden" aria-live="polite">
+      <h2>Pendaftaran berhasil dikirim</h2>
+      <p>Kedua akun belum aktif sampai pendaftaran disetujui. Simpan kredensial sementara berikut sekarang; kredensial tidak akan ditampilkan kembali. Setelah persetujuan, setiap pemilik akun wajib mengganti kata sandi saat login pertama. Serahkan kredensial Pembina kepada Pembina.</p>
+      <div id="credentialCards" class="credential-cards"></div>
+      <a class="btn-primary" href="index.html">Kembali ke halaman masuk</a>
+    </section>
+    <form id="registrationForm" class="registration-form">
+      <fieldset>
+        <legend>Profil organisasi</legend>
+        <div class="registration-grid">
+          <label>Nama organisasi<input name="nama_organisasi" maxlength="100" required></label>
+          <label>Fakultas<input name="fakultas" maxlength="100" required></label>
+          <label>Program studi / departemen<input name="program_studi" maxlength="100" required></label>
+          <label>Tahun berdiri<input name="tahun_berdiri" type="number" min="1900" max="2026" required></label>
+          <label>Jumlah anggota<input name="jumlah_anggota" type="number" min="1" max="100000" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Susunan pengurus</legend>
+        <div class="registration-grid">
+          <label>Nama ketua<input name="nama_ketua" maxlength="100" required></label>
+          <label>Kontak ketua<input name="no_hp_ketua" type="tel" maxlength="30" autocomplete="tel" required></label>
+          <label>Nama wakil ketua<input name="nama_wakil_ketua" maxlength="100" required></label>
+          <label>Nama sekretaris<input name="nama_sekretaris" maxlength="100" required></label>
+          <label>Nama bendahara<input name="nama_bendahara" maxlength="100" required></label>
+          <label>Nama Pembina<input name="nama_pembina" maxlength="100" required></label>
+          <label>Kontak Pembina<input name="no_hp_pembina" type="tel" maxlength="30" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Username akun</legend>
+        <p class="form-hint">Buat satu akun bersama untuk pengurus dan satu akun pribadi untuk Pembina. Kata sandi awal kedua akun adalah 12345678. Keduanya wajib diganti setelah akun disetujui dan pertama kali masuk.</p>
+        <div class="registration-grid">
+          <label>Username organisasi<input name="username_organisasi" minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]{3,50}" autocomplete="username" required></label>
+          <label>Username Pembina<input name="username_pembina" minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]{3,50}" autocomplete="off" required></label>
+        </div>
+      </fieldset>
+      <button class="btn-primary" type="submit">Kirim pendaftaran</button>
+    </form>
+  </main>
+  <script src="assets/js/api_client.js"></script>
+  <script src="assets/js/organization_registration.js"></script>
+</body>
+</html>

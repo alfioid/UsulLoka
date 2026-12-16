@@ -1,6 +1,9 @@
 document.addEventListener('DOMContentLoaded', async () => {
   bindLogout();
   const pageRole = document.body.dataset.role;
+  const reviewTableBody = document.getElementById('reviewTableBody');
+  const registrationList = document.getElementById('organizationRegistrationList');
+  bindFieldValidationFeedback(reviewTableBody);
   if (pageRole === 'kemahasiswaan') attachPdfCheck('file_template');
 
   function getDocuments(items) {
@@ -67,9 +70,44 @@ document.addEventListener('DOMContentLoaded', async () => {
       : '<p class="empty-state">Belum ada template yang dipublikasikan.</p>';
   }
 
+  function renderOrganizationRegistrations(registrations) {
+    if (!registrationList) return;
+    registrationList.innerHTML = registrations.length
+      ? registrations.map((registration) => {
+          const isPending = registration.status_pendaftaran === 'Menunggu Verifikasi';
+          const id = escapeHtml(registration.id_organisasi);
+          const details = [
+            ['Fakultas / program studi', `${registration.fakultas} · ${registration.program_studi}`],
+            ['Tahun berdiri / anggota', `${registration.tahun_berdiri} · ${registration.jumlah_anggota} orang`],
+            ['Ketua', `${registration.nama_ketua} · ${registration.no_hp_ketua}`],
+            ['Wakil ketua', registration.nama_wakil_ketua || '-'],
+            ['Sekretaris / bendahara', `${registration.nama_sekretaris} · ${registration.nama_bendahara}`],
+            ['Pembina', `${registration.nama_pembina} · ${registration.no_hp_pembina}`],
+            ['Username akun', `Pengurus: ${registration.username_organisasi} · Pembina: ${registration.username_pembina}`]
+          ];
+          return `<article class="organization-registration-card">
+            <div class="organization-registration-heading">
+              <div><h3>${escapeHtml(registration.nama_organisasi)}</h3><small>Diajukan ${escapeHtml(formatDate(registration.created_at))}</small></div>
+              <span class="badge ${statusBadgeClass(registration.status_pendaftaran)}">${escapeHtml(registration.status_pendaftaran)}</span>
+            </div>
+            <div class="organization-registration-details">
+              ${details.map(([label, value]) => `<div><strong>${escapeHtml(label)}</strong><span>${escapeHtml(value)}</span></div>`).join('')}
+            </div>
+            ${registration.catatan_verifikasi ? `<div class="note-box"><strong>Catatan:</strong> ${escapeHtml(registration.catatan_verifikasi)}</div>` : ''}
+            ${isPending ? `<div class="organization-registration-review">
+              <textarea class="review-note registration-review-note" id="registration_note_${id}" rows="2" aria-label="Catatan penolakan untuk ${escapeHtml(registration.nama_organisasi)}" placeholder="Catatan wajib diisi jika pendaftaran ditolak..."></textarea>
+              <div class="review-actions">
+                <button type="button" class="btn-primary" data-registration-id="${id}" data-registration-decision="Setuju">Setujui & aktifkan akun</button>
+                <button type="button" class="btn-danger" data-registration-id="${id}" data-registration-decision="Tolak">Tolak pendaftaran</button>
+              </div>
+            </div>` : ''}
+          </article>`;
+        }).join('')
+      : '<p class="empty-state">Belum ada pendaftaran organisasi yang menunggu verifikasi.</p>';
+  }
+
   function renderQueue(queue) {
-    const tbody = document.getElementById('reviewTableBody');
-    tbody.innerHTML = queue.length ? queue.map((document) => {
+    reviewTableBody.innerHTML = queue.length ? queue.map((document) => {
       const key = `${document.jenis_dokumen}_${document.id_pengajuan}`;
       const latestReview = document.riwayat_dokumen[0];
       const note = latestReview && latestReview.catatan_revisi
@@ -77,10 +115,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         : '';
       const approveLabel = pageRole === 'kemahasiswaan' ? 'Setujui akhir' : 'Setujui & teruskan';
       return `<tr>
-        <td><strong>${escapeHtml(document.nama_kegiatan)}</strong><small>${escapeHtml(document.nama_organisasi || 'Organisasi')} · ${escapeHtml(document.kategori_kegiatan || 'Kegiatan')} · ${escapeHtml(document.lokasi_kegiatan || '')}</small><small>${escapeHtml(document.jenis_dokumen)} · ${escapeHtml(formatDate(document.tanggal_dokumen))}</small></td>
-        <td><a href="../storage/${document.jenis_dokumen === 'LPJ' ? 'lpj' : 'proposals'}/${encodeURIComponent(document.file_dokumen)}" target="_blank" rel="noopener noreferrer">Buka ${escapeHtml(document.jenis_dokumen)} PDF</a></td>
-        <td><span class="badge ${statusBadgeClass(document.status_dokumen)}">${escapeHtml(document.status_dokumen)}</span>${note}</td>
-        <td>
+        <td data-label="Organisasi & kegiatan"><strong>${escapeHtml(document.nama_kegiatan)}</strong><small>${escapeHtml(document.nama_organisasi || 'Organisasi')} · ${escapeHtml(document.kategori_kegiatan || 'Kegiatan')} · ${escapeHtml(document.lokasi_kegiatan || '')}</small><small>${escapeHtml(document.jenis_dokumen)} · ${escapeHtml(formatDate(document.tanggal_dokumen))}</small></td>
+        <td data-label="Berkas"><a href="../storage/${document.jenis_dokumen === 'LPJ' ? 'lpj' : 'proposals'}/${encodeURIComponent(document.file_dokumen)}" target="_blank" rel="noopener noreferrer">Buka ${escapeHtml(document.jenis_dokumen)} PDF</a></td>
+        <td data-label="Status"><span class="badge ${statusBadgeClass(document.status_dokumen)}">${escapeHtml(document.status_dokumen)}</span>${note}</td>
+        <td data-label="Keputusan & catatan">
           <textarea class="review-note" id="note_${key}" rows="2" placeholder="Catatan pemeriksaan..."></textarea>
           <div class="review-actions">
             <button type="button" class="btn-primary" data-review-id="${escapeHtml(document.id_pengajuan)}" data-review-type="${document.jenis_dokumen}" data-decision="Setuju">${approveLabel}</button>
@@ -95,11 +133,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   function renderHistory(documents) {
     const element = document.getElementById('reviewHistoryList');
     if (!element) return;
-    const reviewed = documents
-    .filter((document) => document.riwayat_dokumen.length)
-    .map((document) => ({ document, review: document.riwayat_dokumen[0] }))
-    .sort((left, right) => right.review.reviewed_at.localeCompare(left.review.reviewed_at))
-    .slice(0, 8);
+    const reviewStage = pageRole === 'kemahasiswaan' ? 'Kemahasiswaan' : 'Pembina';
+    const reviewed = documents.flatMap((document) => {
+      const review = document.riwayat_dokumen.find((entry) => entry.tahap_review === reviewStage);
+      return review ? [{ document, review }] : [];
+    }).sort((left, right) => right.review.reviewed_at.localeCompare(left.review.reviewed_at))
+      .slice(0, 8);
 
     element.innerHTML = reviewed.length
     ? reviewed.map(({ document, review }) => `
@@ -130,24 +169,34 @@ document.addEventListener('DOMContentLoaded', async () => {
       renderQueue(queue);
       renderHistory(documents);
       renderTemplates(response.templates);
+      if (pageRole === 'kemahasiswaan') {
+        const registrationResponse = await apiRequest('organization_registrations.php');
+        renderOrganizationRegistrations(registrationResponse.registrations || []);
+      }
     } catch (error) {
       if (error.status === 401) return window.location.assign('../index.html');
       showAlert('error', error.message);
     }
   }
 
-  document.getElementById('reviewTableBody').addEventListener('click', async (event) => {
+  reviewTableBody.addEventListener('click', async (event) => {
     const button = event.target.closest('[data-review-id]');
     if (!button) return;
 
     const id = button.dataset.reviewId;
     const jenisDokumen = button.dataset.reviewType;
     const keputusan = button.dataset.decision;
-    const note = document.getElementById(`note_${jenisDokumen}_${id}`).value.trim();
+    const noteField = document.getElementById(`note_${jenisDokumen}_${id}`);
+    const note = noteField.value.trim();
     if ((keputusan === 'Revisi' || keputusan === 'Tolak') && !note) {
-      showAlert('error', 'Catatan wajib diisi saat meminta revisi atau menolak.');
+      const requiredAction = keputusan === 'Revisi' ? 'meminta revisi' : 'menolak';
+      hideAlert();
+      setFieldError(noteField, `Isi catatan sebelum ${requiredAction} dokumen.`);
+      noteField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      noteField.focus();
       return;
     }
+    clearFieldError(noteField);
 
     button.disabled = true;
     try {
@@ -164,6 +213,44 @@ document.addEventListener('DOMContentLoaded', async () => {
       showAlert('error', error.message);
     }
   });
+
+  if (registrationList) {
+    bindFieldValidationFeedback(registrationList);
+    registrationList.addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-registration-id]');
+      if (!button) return;
+
+      const id = button.dataset.registrationId;
+      const decision = button.dataset.registrationDecision;
+      const noteField = document.getElementById(`registration_note_${id}`);
+      const note = noteField.value.trim();
+      if (decision === 'Tolak' && !note) {
+        hideAlert();
+        setFieldError(noteField, 'Isi alasan sebelum menolak pendaftaran.');
+        noteField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        noteField.focus();
+        return;
+      }
+      clearFieldError(noteField);
+
+      button.disabled = true;
+      try {
+        const formData = new FormData();
+        formData.append('id_organisasi', id);
+        formData.append('keputusan', decision);
+        formData.append('catatan_verifikasi', note);
+        const result = await apiRequest('organization_registration_review.php', {
+          method: 'POST',
+          body: formData
+        });
+        showAlert('success', result.message);
+        await loadReviewTable();
+      } catch (error) {
+        button.disabled = false;
+        showAlert('error', error.message);
+      }
+    });
+  }
 
   const templateForm = document.getElementById('templateForm');
   if (templateForm) {

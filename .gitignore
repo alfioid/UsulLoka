@@ -1,0 +1,14 @@
+.env
+storage/proposals/*.pdf
+storage/lpj/*.pdf
+storage/templates/*.pdf
+!storage/proposals/.gitkeep
+!storage/lpj/.gitkeep
+!storage/templates/.gitkeep
+!storage/proposals/demo-seminar-proposal.pdf
+!storage/proposals/demo-kelas-ai-proposal.pdf
+!storage/proposals/demo-uiux-proposal.pdf
+!storage/proposals/demo-workshop-proposal.pdf
+!storage/lpj/demo-workshop-lpj.pdf
+!storage/templates/demo-proposal-template.pdf
+!storage/templates/demo-lpj-template.pdf
